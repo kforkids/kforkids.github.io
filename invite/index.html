@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>K for Kids Books Library — Invite</title>
+</head>
+<body style="margin:0; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; text-align:center; padding:32px 16px;">
+  <p style="color:#555; font-size:16px;">Opening your invite&hellip;</p>
+  <p><a id="lib-link" href="https://script.google.com/macros/s/AKfycbzhzHWPPYMqUX7F0IzwQZDMYjJ64KQO2ICfpcfxofGrOJWs94MNnj1EH7MmiNF1YB8/exec"
+        style="color:#e8622c; font-weight:600; font-size:16px;">Tap here if it doesn't open automatically</a></p>
+
+  <script>
+    (function () {
+      // Pass the opaque "i" param straight through to the app, which decodes
+      // it client-side to pre-fill the Join-with-invite-code pane. This page
+      // never decodes or displays the customer ID / invite code itself.
+      var APP_URL = document.getElementById('lib-link').href;
+      var params = new URLSearchParams(window.location.search);
+      var i = params.get('i');
+      var target = APP_URL + (i ? '?i=' + encodeURIComponent(i) : '');
+      document.getElementById('lib-link').href = target;
+
+      var ua = navigator.userAgent || "";
+      var isCrawler = /facebookexternalhit|Facebot|WhatsApp|Twitterbot|Slackbot|TelegramBot|LinkedInBot|Discordbot|Pinterest|Google-InspectionTool|bingbot|Applebot/i.test(ua);
+      if (!isCrawler) {
+        setTimeout(function () { window.location.replace(target); }, 150);
+      }
+    })();
+  </script>
+</body>
+</html>
