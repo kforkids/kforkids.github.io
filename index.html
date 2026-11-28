@@ -27,31 +27,19 @@
   <meta name="description" content="Children's Library And More...">
 
   <!--
-    IMPORTANT: Do NOT use <meta http-equiv="refresh"> here.
-    Link-preview crawlers (WhatsApp/Facebook) FOLLOW that redirect to the
-    Google Apps Script page, which has no image, so the preview breaks.
-    We redirect real visitors with JavaScript only (crawlers don't run JS),
-    so the crawler stops on THIS page and reads the og:image tags above.
+    The library (Google Apps Script web app) is embedded in a full-page iframe so
+    the address bar stays on kforkids.github.io. The OG tags above are still read
+    by link-preview crawlers (WhatsApp/Facebook) because this page never redirects.
+    Requires the Apps Script to use setXFrameOptionsMode(ALLOWALL).
   -->
+  <style>
+    html, body { height: 100%; margin: 0; background: #fff; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  </style>
 </head>
-<body style="margin:0; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; text-align:center; padding:32px 16px;">
-  <img src="og-image.jpg" alt="K' for Kids - Children's Library And More"
-       style="max-width:320px; width:80%; height:auto; border-radius:12px;">
-  <p style="color:#555; font-size:16px; margin-top:20px;">Opening the library&hellip;</p>
-  <p><a id="lib-link" href="https://script.google.com/macros/s/AKfycbzhzHWPPYMqUX7F0IzwQZDMYjJ64KQO2ICfpcfxofGrOJWs94MNnj1EH7MmiNF1YB8/exec"
-        style="color:#e8622c; font-weight:600; font-size:16px;">Tap here if it doesn't open automatically</a></p>
-
-  <script>
-    (function () {
-      var target = document.getElementById('lib-link').href;
-      // Skip auto-redirect for known link-preview crawlers so they read the OG tags.
-      var ua = navigator.userAgent || "";
-      var isCrawler = /facebookexternalhit|Facebot|WhatsApp|Twitterbot|Slackbot|TelegramBot|LinkedInBot|Discordbot|Pinterest|Google-InspectionTool|bingbot|Applebot/i.test(ua);
-      if (!isCrawler) {
-        // Small delay so real users aren't jarred; humans still land on the app instantly.
-        setTimeout(function () { window.location.replace(target); }, 300);
-      }
-    })();
-  </script>
+<body>
+  <iframe id="app" title="K for Kids Books Library"
+          src="https://script.google.com/macros/s/AKfycbzhzHWPPYMqUX7F0IzwQZDMYjJ64KQO2ICfpcfxofGrOJWs94MNnj1EH7MmiNF1YB8/exec"
+          allow="clipboard-read; clipboard-write; camera; fullscreen"></iframe>
 </body>
 </html>

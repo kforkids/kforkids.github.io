@@ -23,30 +23,28 @@
   <meta name="twitter:title" content="K for Kids Books Library">
   <meta name="twitter:description" content="You're invited! Tap to join.">
   <meta name="twitter:image" content="https://kforkids.github.io/og-image.jpg">
+  <style>
+    html, body { height: 100%; margin: 0; background: #fff; }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  </style>
 </head>
-<body style="margin:0; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; text-align:center; padding:32px 16px;">
-  <img src="../og-image.jpg" alt="K' for Kids - Children's Library And More"
-       style="max-width:320px; width:80%; height:auto; border-radius:12px;">
-  <p style="color:#555; font-size:16px; margin-top:20px;">Opening your invite&hellip;</p>
-  <p><a id="lib-link" href="https://script.google.com/macros/s/AKfycbzhzHWPPYMqUX7F0IzwQZDMYjJ64KQO2ICfpcfxofGrOJWs94MNnj1EH7MmiNF1YB8/exec"
-        style="color:#e8622c; font-weight:600; font-size:16px;">Tap here if it doesn't open automatically</a></p>
-
+<body>
+  <iframe id="app" title="K for Kids Books Library"
+          allow="clipboard-read; clipboard-write; camera; fullscreen"></iframe>
+  <noscript>
+    <p style="font-family:sans-serif;text-align:center;padding:32px 16px;">
+      <a href="https://script.google.com/macros/s/AKfycbzhzHWPPYMqUX7F0IzwQZDMYjJ64KQO2ICfpcfxofGrOJWs94MNnj1EH7MmiNF1YB8/exec">Open K for Kids Books Library</a>
+    </p>
+  </noscript>
   <script>
     (function () {
-      // Pass the opaque "i" param straight through to the app, which decodes
-      // it client-side to pre-fill the Join-with-invite-code pane. This page
-      // never decodes or displays the customer ID / invite code itself.
-      var APP_URL = document.getElementById('lib-link').href;
-      var params = new URLSearchParams(window.location.search);
-      var i = params.get('i');
-      var target = APP_URL + (i ? '?i=' + encodeURIComponent(i) : '');
-      document.getElementById('lib-link').href = target;
-
-      var ua = navigator.userAgent || "";
-      var isCrawler = /facebookexternalhit|Facebot|WhatsApp|Twitterbot|Slackbot|TelegramBot|LinkedInBot|Discordbot|Pinterest|Google-InspectionTool|bingbot|Applebot/i.test(ua);
-      if (!isCrawler) {
-        setTimeout(function () { window.location.replace(target); }, 150);
-      }
+      // Embed the app in an iframe so the URL stays on kforkids.github.io/invite/.
+      // The opaque "i" param is passed straight through to the app, which decodes
+      // it to pre-fill the Join-with-invite-code pane. This page never decodes
+      // or displays the customer ID / invite code itself.
+      var APP_URL = "https://script.google.com/macros/s/AKfycbzhzHWPPYMqUX7F0IzwQZDMYjJ64KQO2ICfpcfxofGrOJWs94MNnj1EH7MmiNF1YB8/exec";
+      var i = new URLSearchParams(window.location.search).get('i');
+      document.getElementById('app').src = APP_URL + (i ? '?i=' + encodeURIComponent(i) : '');
     })();
   </script>
 </body>
